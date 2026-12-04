@@ -57,5 +57,5 @@ D9 se demuestra **respecto del parámetro `ahora`**. Que `ahora` sea la hora rea
 
 - Driver: `rusqlite` (síncrono). Aprobado por el usuario en el chat el 2026-12-04; `CLAUDE.md` actualizado. `sqlx` es asíncrono y no se puede llamar desde código verificado.
 - `scripts/verify.sh` cuenta también `uninterp` como supuesto de confianza (solo permitido en `tcb.rs`).
-- Riesgo abierto: la sintaxis de `external_body` sobre `struct Bd` y de `uninterp spec fn` no se ha probado aún en Verus `0.2026.11.29`.
-  `/pdd-prove` la prueba primero; si no se puede expresar, se detiene y lo reporta.
+- Riesgo cerrado (K0, etapa 6): `external_body` sobre `struct Bd` y `uninterp spec fn` funcionan en Verus `0.2026.11.29`.
+  Esta versión exige `final(bd)` para el estado final de un `&mut` en `ensures` (`v1` de spec.md = `final(bd).vista()`).
