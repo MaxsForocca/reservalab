@@ -43,3 +43,13 @@
 | Pruebas de ejemplo eliminadas por redundantes | 0 (se evalúa en `/pdd-ship`) |
 
 Pruebas empíricas: 52 (`cargo test --workspace`): 22 reglas, 14 TCB, 15 endpoints, 1 seed. Líneas sin blancos ni comentarios (`grep -cv`; `tokei` no instalado).
+
+## Poda de pruebas redundantes (etapa 8) — Decisión: conservar (MaxsForocca, 2026-12-04)
+
+| Pruebas | Implicadas por | Por qué serían redundantes | Qué se perdería |
+| --- | --- | --- | --- |
+| `verified/tests/reglas.rs` (22: D1, D2, D3, D6, D9, D10, D12) sobre `puede_reservar` | `ok <==> aceptable(*n, xs@, ahora)` (demostrada) | Para toda entrada, el resultado es exactamente el de la spec; un ejemplo no puede fallar sin que Verus falle antes | Un chequeo ejecutable de que `spec.rs` dice lo que dice `intent.md` (validación de la spec, no del código) |
+| `verified/tests/reglas.rs` (D5, D13, D15, D18) sobre `puede_cancelar` | `ok <==> cancelable(*rol, usuario, *r)` (demostrada) | Ídem | Ídem |
+
+No se tocan: `verified/tests/tcb.rs` (evidencia de supuestos del TCB) ni `server/tests/*` (capa HTTP, no verificada).
+Recomendación del agente: **conservarlas**; son baratas (0,00 s) y documentan la intención con ejemplos.
