@@ -90,6 +90,10 @@ fn autenticar(headers: &HeaderMap, estado: &Estado) -> Result<Autenticado, Error
     validacion.leeway = 0;
     let clave = jsonwebtoken::DecodingKey::from_secret(&estado.secreto).map_err(|_| error_interno())?;
     let datos = jsonwebtoken::decode::<Claims>(token, &clave, &validacion).map_err(|_| ErrorHttp(no.0, no.1))?;
+    // T11: un id fuera de `i64` no puede estar en la BD; se trata como token inválido.
+    if datos.claims.sub > i64::MAX as u64 {
+        return Err(no);
+    }
     match datos.claims.rol.as_str() {
         "admin" => Ok(Autenticado { usuario: datos.claims.sub, admin: true }),
         "estudiante" => Ok(Autenticado { usuario: datos.claims.sub, admin: false }),

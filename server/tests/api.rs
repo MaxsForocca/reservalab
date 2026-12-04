@@ -247,3 +247,27 @@ async fn t3_dos_peticiones_concurrentes_que_se_solapan_solo_una_201() {
     assert_eq!(cods, [StatusCode::CREATED, StatusCode::CONFLICT]);
     assert_eq!(p.filas().len(), 1);
 }
+
+// --- T10 por HTTP: un COMMIT fallido da 500 y no deja fila ---
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn t10_commit_fallido_500_sin_fila() {
+    let p = Prueba::nueva();
+    // Un lector con transacción abierta impide el COMMIT (SQLITE_BUSY tras la espera de T3).
+    let lector = rusqlite::Connection::open(&p.ruta).unwrap();
+    lector.execute_batch("BEGIN; SELECT count(*) FROM reservas;").unwrap();
+    let (s, _) = reservar(&p, &token(ANA, "estudiante"), 1, manana(0), manana(60)).await;
+    assert_eq!(s, StatusCode::INTERNAL_SERVER_ERROR);
+    lector.execute_batch("COMMIT").unwrap();
+    assert!(p.filas().is_empty());
+}
+
+// --- T4/T11: un token con usuario fuera de i64 es inválido ---
+
+#[tokio::test]
+async fn t11_token_con_usuario_fuera_de_i64_401() {
+    let p = Prueba::nueva();
+    let t = token(i64::MAX as u64 + 1, "estudiante");
+    assert_eq!(reservar(&p, &t, 1, manana(0), manana(60)).await.0, StatusCode::UNAUTHORIZED);
+    assert!(p.filas().is_empty());
+}

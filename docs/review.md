@@ -49,3 +49,8 @@
 
 | Brecha | Va a | Resolución |
 | --- | --- | --- |
+| `spec-reviewer` (modo final): `ensures` de C1–C17 y `requires` de los flujos coinciden con spec.md; sin reglas de negocio en `server/`; orden T9 correcto | — | Sin desviación. Veredicto: **APROBABLE** |
+| Falta prueba HTTP de "commit fallido → 500" (T10) | Código | Corregido: `t10_commit_fallido_500_sin_fila` (server/tests/api.rs) |
+| D7 (seed) sin evidencia automática | Código | Corregido: `d7_seed_crea_los_datos_de_demostracion` (server/tests/seed.rs) |
+| T11: `insertar` da `Err` determinista si el `usuario` del token > `i64::MAX`; el handler no lo validaba | Código | Corregido: `autenticar` rechaza ese token con 401; prueba `t11_token_con_usuario_fuera_de_i64_401` |
+| T0 dice "`ids_unicos(vista)` se conserva en toda operación", pero ningún contrato de `tcb.rs` lo asume (los flujos solo usan `old(bd)`). El contrato es más débil que el texto, no más fuerte | **Usuario** | Pendiente: propuesta de aclarar en tcb.md que es una nota y no un supuesto. No se editó (tcb.md está aprobado) |

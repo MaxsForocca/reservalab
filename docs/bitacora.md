@@ -36,3 +36,5 @@
 | 2026-12-04 04:05 | 6 | entorno | K9: seed ejecutado sobre BD temporal; servidor real con curl: 3 reservas del seed, solapamiento de demostración → 409 | OK | — |
 | 2026-12-04 04:05 | 6 | entorno | K11: `web/` (HTML + JS + CSS, sin frameworks) servido por Axum: login, recursos, reservas, reservar, cancelar y mensaje de rechazo con el código HTTP | 200 en /, /app.js, /estilo.css; `node --check` OK. Verificación visual: demostración manual (video) | — |
 | 2026-12-04 04:20 | 6 | mutacion | K12: 32 mutantes (C1–C3, C5–C10, C12–C17 con cada sentido de `<==>`, auxiliares, no confirmar, confirmar antes, `FalloBd` constante) con `./scripts/mutate.sh` | 32 rechazados / 32 (0 sobreviven, 0 inválidos) | 782 |
+| 2026-12-04 04:22 | 6 | entorno | spec-reviewer en modo final: sin desviación, APROBABLE; 3 brechas de código corregidas (T10 por HTTP, D7, usuario fuera de i64), 1 de texto de tcb.md (T0) enviada al usuario | 52 passed, 0 failed | 6 |
+| 2026-12-04 04:22 | 7 | verus | Verificación final antes del PR | 9 verified, 0 errors; 13 supuestos | 23 |
