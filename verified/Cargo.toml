@@ -1,0 +1,12 @@
+[package]
+name = "reservalab-verified"
+description = "Núcleo verificado de ReservaLab: reglas de reserva y cancelación con especificación Verus"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+# Debe corresponder a la versión de Verus fijada en CLAUDE.md (0.2026.11.29.f823b28).
+vstd = "=0.0.0-2026-11-29-0413"
+
+[package.metadata.verus]
+verify = true

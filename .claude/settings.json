@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/verify.sh:*)",
+      "Bash(./scripts/mutate.sh:*)",
+      "Bash(verus:*)",
+      "Bash(cargo verus:*)",
+      "Bash(cargo build:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo test:*)",
+      "Bash(cargo fmt:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout -b:*)",
+      "Bash(wc:*)",
+      "Read(./**)",
+      "Edit(./docs/**)",
+      "Edit(./verified/**)",
+      "Edit(./server/**)",
+      "Edit(./web/**)",
+      "Edit(./mutants/**)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Edit(./verified/src/spec.rs)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./rust-toolchain.toml)",
+      "Edit(./.github/**)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}
