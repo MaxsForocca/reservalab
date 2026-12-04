@@ -5,13 +5,13 @@
 
 | ID | Tarea | Depende de | Cláusulas / supuestos que cubre | Estado |
 | --- | --- | --- | --- | --- |
-| K0 | Experimento de expresabilidad: `struct Bd` con `external_body` + `uninterp spec fn` (`vista`, `persistida`, `fallo`, `confirmada`) en Verus `0.2026.11.29`. Si no se puede expresar: **detenerse y reportar** | — | Riesgo abierto de `tcb.md` | Pendiente |
-| K1 | `verified/src/reglas.rs`: `puede_reservar` y `puede_cancelar` con bucle + invariante | — | C1, C2 | Pendiente |
-| K2 | `verified/src/tcb.rs`: modelo `Bd` (rusqlite), `abrir`, `reservas_del_recurso`, `insertar`, `obtener_reserva`, `marcar_cancelada`, `recurso_existe`, `confirmar`, `reloj_ahora`; esquema SQL con PK y FK. Una fila de `tcb.md` por cada `external_body`/`uninterp` | K0 | T0–T2, T6–T10, TG, T11 | Pendiente |
-| K3 | `verified/src/flujos.rs`: `flujo_reservar` (valida → consulta → `puede_reservar` → insertar → confirmar) | K1, K2 | C3–C9 | Pendiente |
-| K4 | `verified/src/flujos.rs`: `flujo_cancelar` (obtener → autorización → estado → marcar → confirmar) | K1, K2 | C10–C17 | Pendiente |
-| K5 | Retirar la función de humo `maximo`; `./scripts/verify.sh` en verde, sin atajos | K3, K4 | Regla 2 y 3 | Pendiente |
-| K6 | Pruebas unitarias de las reglas **derivadas de `intent.md`** (no de la implementación): bordes 10:00/10:00, duración 0 y 240/241, pasado, otro recurso, cancelada, admin, dueño, tercero | K1 | D1–D6, D9, D10, D12, D13, D15, D18 | Pendiente |
+| K0 | Experimento de expresabilidad: `struct Bd` con `external_body` + `uninterp spec fn` (`vista`, `persistida`, `fallo`, `confirmada`) en Verus `0.2026.11.29`. Si no se puede expresar: **detenerse y reportar** | — | Riesgo abierto de `tcb.md` | Hecha |
+| K1 | `verified/src/reglas.rs`: `puede_reservar` y `puede_cancelar` con bucle + invariante | — | C1, C2 | Hecha |
+| K2 | `verified/src/tcb.rs`: modelo `Bd` (rusqlite), `abrir`, `reservas_del_recurso`, `insertar`, `obtener_reserva`, `marcar_cancelada`, `recurso_existe`, `confirmar`, `reloj_ahora`; esquema SQL con PK y FK. Una fila de `tcb.md` por cada `external_body`/`uninterp` | K0 | T0–T2, T6–T10, TG, T11 | En curso (contratos listos; cuerpos rusqlite, `abrir`, `recurso_existe`, `reloj_ahora`, `Drop` en paso b) |
+| K3 | `verified/src/flujos.rs`: `flujo_reservar` (valida → consulta → `puede_reservar` → insertar → confirmar) | K1, K2 | C3–C9 | Hecha |
+| K4 | `verified/src/flujos.rs`: `flujo_cancelar` (obtener → autorización → estado → marcar → confirmar) | K1, K2 | C10–C17 | Hecha |
+| K5 | Retirar la función de humo `maximo`; `./scripts/verify.sh` en verde, sin atajos | K3, K4 | Regla 2 y 3 | Hecha |
+| K6 | Pruebas unitarias de las reglas **derivadas de `intent.md`** (no de la implementación): bordes 10:00/10:00, duración 0 y 240/241, pasado, otro recurso, cancelada, admin, dueño, tercero | K1 | D1–D6, D9, D10, D12, D13, D15, D18 | Hecha |
 | K7 | Pruebas de integración del TCB con BD temporal: `ORDER BY id` contra `vista`, canceladas, `u64::MAX`, id nuevo, commit visible desde otra conexión, commit fallido, rollback en `Drop`, dos reservas concurrentes que se solapan (solo una se acepta) | K2 | T0–T3, T7, T8, T10, T11 | Pendiente |
 | K8 | `server/` (Axum + rusqlite vía `spawn_blocking`): `/login`, `GET /recursos`, `GET/POST /reservas`, `DELETE /reservas/{id}`; orden del handler de T9; usuario desde el token; mapeo de errores a 400/403/404/409/500; agregar al workspace | K3, K4 | T4, T5, T6, T9, D14, D16, D19, D20 | Pendiente |
 | K9 | `server/src/bin/seed.rs`: 1 admin, 2 estudiantes, 3 recursos, 3 reservas (una prepara el rechazo por solapamiento); bcrypt calculado al ejecutar | K8 | D7, D8 | Pendiente |

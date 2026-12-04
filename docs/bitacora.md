@@ -20,3 +20,12 @@
 | 2026-12-04 03:26 | 4 | bug | Ronda 2 de revisores: un flujo podía devolver `Ok` sin COMMIT (nada persistido) o forzar un `Err` determinista (500 siempre) y seguir cumpliendo el contrato. Encontrado por revisión, sin código | Corregido: modelo `persistida`/`confirmada`, TG, T11 | — |
 | 2026-12-04 03:33 | 2-4 | aprobacion | Puerta B aprobada por el usuario (MaxsForocca) en el chat: TCB (T0–T11, TG), contratos C1–C17, decisiones D17–D20; hallazgos de revisores resueltos según docs/review.md | Aprobada | — |
 | 2026-12-04 03:34 | 5 | aprobacion | Plan de construcción K0–K13 en docs/tasks.md (sin puerta humana) | Generado | — |
+| 2026-12-04 03:52 | 6 | verus | K0+K1+K3+K4: primera corrida. Auditoría falló: un comentario de `lib.rs` mencionaba la palabra clave de confianza (la auditoría es literal) | Auditoría rechazada; comentario reformulado | <1 |
+| 2026-12-04 03:52 | 6 | verus | Segunda corrida: error de sintaxis propio en `assert(P) by {}` dentro de `puede_reservar` | Error de compilación (no de prueba) | 22 |
+| 2026-12-04 03:52 | 6 | verus | Tercera corrida: Verus 0.2026.11.29 exige `final(x)` para el estado final de un `&mut` en `ensures` (nuevo soporte de referencias mutables). Se reemplazó `bd.vista()` por `final(bd).vista()` solo en postcondiciones; el contrato no cambia (`v1` de docs/spec.md = `final(bd)`) | Error de sintaxis, 7 sitios | 22 |
+| 2026-12-04 03:52 | 6 | verus | K0: `struct Bd` opaco + 4 `uninterp spec fn` + 5 operaciones confiables con contratos T1, T2, T7, T8, T10 y TG. **Expresable** en esta versión: riesgo abierto de tcb.md cerrado | OK | — |
+| 2026-12-04 03:52 | 6 | verus | Cuarta corrida: `puede_reservar`, `puede_cancelar` (C1, C2), `flujo_reservar` (C3–C9), `flujo_cancelar` (C10–C17), 2 lemas | 9 verified, 0 errors; 10 supuestos en tcb.rs | 23 |
+| 2026-12-04 03:52 | 6 | verus | Prueba de no vacuidad (informal, antes de K12): mutante "saltar `puede_reservar`" en `flujo_reservar` | Rechazado (C3, C4) | 22 |
+| 2026-12-04 03:52 | 6 | verus | Prueba de no vacuidad: mutante "estudiante siempre autorizado" en `esta_autorizado` | Rechazado (postcondición) | 22 |
+| 2026-12-04 03:52 | 6 | verus | K5: función de humo `maximo` retirada; verificación completa sin atajos | 9 verified, 0 errors | 23 |
+| 2026-12-04 03:52 | 6 | entorno | K6: `cargo test --workspace` con 22 pruebas unitarias derivadas de intent.md (D1–D3, D5, D6, D9, D10, D12, D13, D15, D18) | 22 passed, 0 failed | <1 |
