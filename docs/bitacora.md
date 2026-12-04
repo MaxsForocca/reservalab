@@ -6,3 +6,8 @@
 
 | Fecha y hora | Etapa | Tipo | Detalle | Resultado | Tiempo (s) |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-04 | 0 | entorno | Versiones confirmadas: Verus `0.2026.11.29.f823b28`, toolchain `1.100.0-x86_64-unknown-linux-gnu` (activo vía `rust-toolchain.toml`), `vstd =0.0.0-2026-11-29-0413`; `verus` y `cargo-verus` en PATH | Coinciden con CLAUDE.md | — |
+| 2026-12-04 | 0 | entorno | Método de verificación: `cargo verus verify -p reservalab-verified` (vía `scripts/verify.sh`, sin cambios; no hizo falta el respaldo `verus lib.rs`) | Funciona | — |
+| 2026-12-04 | 0 | entorno | Crate de humo (`maximo`): auditoría de confianza (0 supuestos) + Verus | 1 verified, 0 errors | 21 |
+| 2026-12-04 | 0 | entorno | `cargo test --workspace` sobre crate de humo | 1 passed, 0 failed | <1 |
+| 2026-12-04 | 0 | entorno | Experimento: `docs/spec-borrador.md` en crate temporal `/tmp/borrador` (misma config que `verified/`) | 3 verified, 0 errors; `puede_reservar` y `puede_cancelar` demostradas; `===` sobre enum `Rol` funciona sin `derive(PartialEq)`; solo avisos de triggers automáticos (líneas de `sin_conflicto` e invariante) | 27 (incluye compilar dependencias) |
