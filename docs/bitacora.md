@@ -39,3 +39,6 @@
 | 2026-12-04 04:22 | 6 | entorno | spec-reviewer en modo final: sin desviación, APROBABLE; 3 brechas de código corregidas (T10 por HTTP, D7, usuario fuera de i64), 1 de texto de tcb.md (T0) enviada al usuario | 52 passed, 0 failed | 6 |
 | 2026-12-04 04:22 | 7 | verus | Verificación final antes del PR | 9 verified, 0 errors; 13 supuestos | 23 |
 | 2026-12-04 08:30 | 7 | aprobacion | Usuario (MaxsForocca) aprueba en el chat aclarar T0: la conservación de `ids_unicos` es una nota, no un supuesto (sin cambio de contrato) | tcb.md actualizado | — |
+| 2026-12-04 13:50 | 8 | verus | Pasos de la CI en local: `./scripts/verify.sh` + `cargo test --workspace` | 9 verified, 0 errors; 52 passed, 0 failed | 22 |
+| 2026-12-04 13:54 | 8 | ci | Run 47348049059 en `pdd/reservalab` (Verus 0.2026.11.29.f823b28, Rust 1.100.0) | success | 96 |
+| 2026-12-04 13:58 | 8 | ci | Demostración del candado: rama `demo/romper-prueba` cambia `n.inicio < r.fin` por `<=` (viola D1); run 47348826804 | failure en «Auditoría de confianza + Verus» (assertion failed reglas.rs:35). Rama no fusionada | — |
