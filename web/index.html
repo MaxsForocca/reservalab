@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReservaLab</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>ReservaLab</h1>
+    <p class="sub">Reservas de laboratorios con reglas verificadas formalmente (Verus)</p>
+    <div id="sesion" hidden>
+      <span id="quien"></span>
+      <button id="salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="vista-login">
+      <h2>Iniciar sesión</h2>
+      <form id="form-login">
+        <label>Usuario <input name="nombre" autocomplete="username" required></label>
+        <label>Clave <input name="clave" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="ayuda">Demostración: <code>admin/admin123</code>, <code>ana/ana123</code>, <code>luis/luis123</code></p>
+    </section>
+
+    <section id="vista-app" hidden>
+      <h2>Nueva reserva</h2>
+      <form id="form-reserva">
+        <label>Recurso <select name="recurso" id="recursos" required></select></label>
+        <label>Inicio <input name="inicio" type="datetime-local" required></label>
+        <label>Fin <input name="fin" type="datetime-local" required></label>
+        <button type="submit">Reservar</button>
+      </form>
+      <p class="ayuda">Horarios en tu hora local. Máximo 240 minutos; no se aceptan reservas en el pasado.</p>
+
+      <h2>Reservas</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Recurso</th><th>Usuario</th><th>Inicio</th><th>Fin</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody id="reservas"></tbody>
+      </table>
+    </section>
+
+    <div id="mensaje" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d2430; background: #f5f6f8; }
+header { background: #1f3a5f; color: #fff; padding: 1rem 2rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; }
+header h1 { margin: 0; font-size: 1.5rem; }
+header .sub { margin: 0; opacity: .8; flex: 1; }
+#sesion { display: flex; gap: .75rem; align-items: center; }
+main { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+section { background: #fff; border-radius: 8px; padding: 1rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+label { display: flex; flex-direction: column; font-size: .875rem; gap: .25rem; }
+input, select, button { font: inherit; padding: .4rem .6rem; border: 1px solid #b8c0cc; border-radius: 4px; }
+button { background: #1f3a5f; color: #fff; border-color: #1f3a5f; cursor: pointer; }
+button.secundario { background: #fff; color: #9b1c1c; border-color: #9b1c1c; }
+.ayuda { font-size: .85rem; color: #5a6472; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #e3e6ea; font-size: .9rem; }
+tr.cancelada td { color: #8a93a0; text-decoration: line-through; }
+tr.cancelada td:last-child, tr.cancelada td:nth-last-child(2) { text-decoration: none; }
+#mensaje { margin-top: 1rem; padding: .75rem 1rem; border-radius: 6px; }
+#mensaje.ok { background: #e3f4e8; color: #1b5e2f; }
+#mensaje.error { background: #fde8e8; color: #9b1c1c; }

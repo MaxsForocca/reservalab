@@ -6,4 +6,3 @@
 .env
 .verus-log/
 .claude/settings.local.json
-*.db

@@ -16,6 +16,6 @@
 | K8 | `server/` (Axum + rusqlite vía `spawn_blocking`): `/login`, `GET /recursos`, `GET/POST /reservas`, `DELETE /reservas/{id}`; orden del handler de T9; usuario desde el token; mapeo de errores a 400/403/404/409/500; agregar al workspace | K3, K4 | T4, T5, T6, T9, D14, D16, D19, D20 | Hecha |
 | K9 | `server/src/bin/seed.rs`: 1 admin, 2 estudiantes, 3 recursos, 3 reservas (una prepara el rechazo por solapamiento); bcrypt calculado al ejecutar | K8 | D7, D8 | Hecha |
 | K10 | Pruebas de endpoints (`server/tests/`, BD temporal por prueba, sin seed): login (401), usuario del cuerpo ignorado, pasado → 400, recurso inexistente → 404 (también con horario inválido), > `i64::MAX` → 400, códigos 403/404/409 al cancelar, camino feliz 2xx (nunca 500 con la BD sana) | K8 | T4, T5, T6, T9, T11, D14, D16, D17, D19, D20 | Hecha |
-| K11 | `web/`: HTML + JS mínimo (login, lista de recursos y reservas, reservar, cancelar, mostrar errores) servido por Axum | K8 | Demostración manual (video) | Pendiente |
+| K11 | `web/`: HTML + JS mínimo (login, lista de recursos y reservas, reservar, cancelar, mostrar errores) servido por Axum | K8 | Demostración manual (video) | Hecha |
 | K12 | Mutación (`/pdd-mutate`): un mutante por cláusula C1–C3, C5–C10, C12–C17 (C4 y C11 son documentales), más los mutantes "no confirmar", "confirmar antes de insertar" y "`FalloBd` constante". Verus debe rechazar todos | K5 | C1–C17 | Pendiente |
 | K13 | Verificación final: `spec-reviewer` en modo final, `docs/receipt.md` con la etiqueta de cada requisito, PR | K5–K12 | Todas | Pendiente |
