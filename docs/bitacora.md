@@ -11,3 +11,4 @@
 | 2026-12-04 | 0 | entorno | Crate de humo (`maximo`): auditoría de confianza (0 supuestos) + Verus | 1 verified, 0 errors | 21 |
 | 2026-12-04 | 0 | entorno | `cargo test --workspace` sobre crate de humo | 1 passed, 0 failed | <1 |
 | 2026-12-04 | 0 | entorno | Experimento: `docs/spec-borrador.md` en crate temporal `/tmp/borrador` (misma config que `verified/`) | 3 verified, 0 errors; `puede_reservar` y `puede_cancelar` demostradas; `===` sobre enum `Rol` funciona sin `derive(PartialEq)`; solo avisos de triggers automáticos (líneas de `sin_conflicto` e invariante) | 27 (incluye compilar dependencias) |
+| 2026-12-04 02:56 | 1 | aprobacion | Decisiones D1–D16 de `docs/intent.md` aprobadas por el usuario (MaxsForocca) en el chat ("apruebo"). Nuevas: D6 máx. 240 min, D9 rechaza pasado (reloj al TCB), D11–D16 | Puerta A aprobada | — |
