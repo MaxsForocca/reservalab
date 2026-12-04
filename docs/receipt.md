@@ -44,7 +44,7 @@
 
 Pruebas empíricas: 52 (`cargo test --workspace`): 22 reglas, 14 TCB, 15 endpoints, 1 seed. Líneas sin blancos ni comentarios (`grep -cv`; `tokei` no instalado).
 
-## Poda de pruebas redundantes (etapa 8) — Pendiente de aprobación
+## Poda de pruebas redundantes (etapa 8) — Decisión: conservar (MaxsForocca, 2026-12-04)
 
 | Pruebas | Implicadas por | Por qué serían redundantes | Qué se perdería |
 | --- | --- | --- | --- |

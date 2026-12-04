@@ -42,3 +42,4 @@
 | 2026-12-04 13:50 | 8 | verus | Pasos de la CI en local: `./scripts/verify.sh` + `cargo test --workspace` | 9 verified, 0 errors; 52 passed, 0 failed | 22 |
 | 2026-12-04 13:54 | 8 | ci | Run 47348049059 en `pdd/reservalab` (Verus 0.2026.11.29.f823b28, Rust 1.100.0) | success | 96 |
 | 2026-12-04 13:58 | 8 | ci | Demostración del candado: rama `demo/romper-prueba` cambia `n.inicio < r.fin` por `<=` (viola D1); run 47348826804 | failure en «Auditoría de confianza + Verus» (assertion failed reglas.rs:35). Rama no fusionada | — |
+| 2026-12-04 09:02 | 8 | aprobacion | Usuario (MaxsForocca) decide en el chat conservar las 22 pruebas de `verified/tests/reglas.rs` (no se poda) | receipt.md actualizado | — |
