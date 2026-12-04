@@ -1,7 +1,9 @@
 //! Núcleo verificado de ReservaLab.
 //!
-//! Estado: crate de humo (etapa 0). Solo sirve para comprobar que Verus y cargo funcionan.
-//! `/pdd-plan` agrega `spec.rs` y `/pdd-prove` agrega la lógica real y `tcb.rs`.
+//! Estado: etapa 3. `spec.rs` contiene la especificación; `/pdd-prove` agrega la lógica real y `tcb.rs`.
+//! `maximo` es la función de humo de la etapa 0 (se retira en /pdd-prove).
+
+pub mod spec;
 
 use vstd::prelude::*;
 

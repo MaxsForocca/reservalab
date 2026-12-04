@@ -41,7 +41,7 @@ docs/spec-borrador.md   borrador inicial de la especificación (punto de partida
 verified/           crate `reservalab-verified`: reglas de negocio + especificación + pruebas Verus
   src/spec.rs       SOLO funciones `spec` (qué debe cumplirse). Cambiarlo requiere aprobación.
   src/tcb.rs        ÚNICO lugar permitido para `#[verifier::external_body]` y contratos asumidos
-server/             (a crear en /pdd-prove) API Axum + SQLite, seed de datos de demostración
+server/             (a crear en /pdd-prove) API Axum + rusqlite + SQLite, seed de datos de demostración
 web/                (a crear en /pdd-prove) interfaz HTML + JS mínima
 mutants/            parches de mutación (uno por cláusula)
 scripts/            verify.sh (auditoría + Verus), mutate.sh (pruebas de mutación)
@@ -83,7 +83,7 @@ explícitamente en el chat, y anota quién y cuándo en `docs/bitacora.md`.
 2. **Atajos prohibidos en `verified/`:** `admit()`, `assume(...)`, `#[verifier::exec_allows_no_decreases_clause]`,
    `#[verifier::truncate]` sobre valores de la especificación. `scripts/verify.sh` los detecta y falla.
 3. **Confianza solo en `verified/src/tcb.rs`:** `#[verifier::external_body]`, `#[verifier::external]`,
-   `assume_specification` y `external_fn_specification` solo pueden aparecer ahí, y cada uno debe tener su fila
+   `assume_specification`, `external_fn_specification` y `uninterp` solo pueden aparecer ahí, y cada uno debe tener su fila
    en `docs/tcb.md` y al menos una prueba empírica.
 4. **Errores de prueba vuelven a ti; conflictos de especificación vuelven al usuario.** Si tras 8 intentos la misma
    obligación sigue fallando, detente y reporta qué intentaste.
@@ -113,7 +113,7 @@ explícitamente en el chat, y anota quién y cuándo en `docs/bitacora.md`.
 | --- | --- | --- |
 | `verified/` reglas de reserva y cancelación | Rust + Verus | Verificado formalmente |
 | `verified/src/tcb.rs` envoltorios confiables | Rust + `external_body` | Supuesto confiable + pruebas |
-| `server/` API REST (`/login`, `/reservas`, `/recursos`) | Axum + sqlx + SQLite | Comprobado con pruebas |
+| `server/` API REST (`/login`, `/reservas`, `/recursos`) | Axum + rusqlite (síncrono, vía `spawn_blocking`) + SQLite | Comprobado con pruebas |
 | `server/src/bin/seed.rs` datos de demostración | Rust | — |
 | `web/` interfaz | HTML + JavaScript | Demostración manual (video) |
 
