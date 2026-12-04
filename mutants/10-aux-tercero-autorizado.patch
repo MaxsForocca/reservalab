@@ -1,0 +1,12 @@
+Clausula: C2 aux. `esta_autorizado`
+--- a/verified/src/reglas.rs
++++ b/verified/src/reglas.rs
+@@ -48,7 +48,7 @@
+ {
+     match rol {
+         Rol::Admin => true,
+-        Rol::Estudiante => r.usuario == usuario,
++        Rol::Estudiante => true,
+     }
+ }
+ 

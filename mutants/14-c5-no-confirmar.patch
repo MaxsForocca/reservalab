@@ -1,0 +1,14 @@
+Clausula: C5
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -114,10 +114,6 @@
+         Ok(id) => id,
+         Err(_) => return Err(ErrorReserva::FalloBd),
+     };
+-    match bd.confirmar() {
+-        Ok(()) => {},
+-        Err(_) => return Err(ErrorReserva::FalloBd),
+-    }
+     proof {
+         lema_id_irrelevante(
+             nueva_reserva(id, recurso, usuario, inicio, fin),

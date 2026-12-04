@@ -35,3 +35,4 @@
 | 2026-12-04 04:05 | 6 | entorno | K10: 13 pruebas de endpoints con BD temporal (T3–T6, T9, T11, D5, D10–D14, D16–D20) | 13 passed, 0 failed (primera corrida: 12 fallos por falta de backend criptográfico de jsonwebtoken 12, no de lógica) | 6 |
 | 2026-12-04 04:05 | 6 | entorno | K9: seed ejecutado sobre BD temporal; servidor real con curl: 3 reservas del seed, solapamiento de demostración → 409 | OK | — |
 | 2026-12-04 04:05 | 6 | entorno | K11: `web/` (HTML + JS + CSS, sin frameworks) servido por Axum: login, recursos, reservas, reservar, cancelar y mensaje de rechazo con el código HTTP | 200 en /, /app.js, /estilo.css; `node --check` OK. Verificación visual: demostración manual (video) | — |
+| 2026-12-04 04:20 | 6 | mutacion | K12: 32 mutantes (C1–C3, C5–C10, C12–C17 con cada sentido de `<==>`, auxiliares, no confirmar, confirmar antes, `FalloBd` constante) con `./scripts/mutate.sh` | 32 rechazados / 32 (0 sobreviven, 0 inválidos) | 782 |

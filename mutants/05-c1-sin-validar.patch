@@ -1,0 +1,13 @@
+Clausula: C1 (⇒)
+--- a/verified/src/reglas.rs
++++ b/verified/src/reglas.rs
+@@ -18,9 +18,6 @@
+     ensures
+         ok <==> aceptable(*n, xs@, ahora),
+ {
+-    if !horario_valido(n, ahora) {
+-        return false;
+-    }
+     let mut i: usize = 0;
+     while i < xs.len()
+         invariant

@@ -1,0 +1,12 @@
+Clausula: C10 (⇐), C14
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -187,7 +187,7 @@
+             assert(old(bd).vista()[i].id == old(bd).vista()[j].id);
+         }
+     }
+-    if !puede_cancelar(rol, usuario, &r) {
++    if !puede_cancelar(rol, usuario, &r) || r.usuario != usuario {
+         // D18: la autorización se comprueba antes que el estado.
+         if !esta_autorizado(rol, usuario, &r) {
+             return Err(ErrorCancelar::NoAutorizado);

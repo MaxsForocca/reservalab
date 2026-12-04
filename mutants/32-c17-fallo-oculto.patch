@@ -1,0 +1,12 @@
+Clausula: C17 (⇐)
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -172,7 +172,7 @@
+     let r = match bd.obtener_reserva(id) {
+         Ok(Some(r)) => r,
+         Ok(None) => return Err(ErrorCancelar::NoExiste),
+-        Err(_) => return Err(ErrorCancelar::FalloBd),
++        Err(_) => return Err(ErrorCancelar::NoExiste),
+     };
+     // `r` es la única fila con ese id (ids_unicos, T0/T7).
+     let ghost j = choose|j: int| 0 <= j < old(bd).vista().len() && old(bd).vista()[j] == r;

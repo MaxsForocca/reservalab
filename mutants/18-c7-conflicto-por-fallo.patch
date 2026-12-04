@@ -1,0 +1,12 @@
+Clausula: C7, C9 (⇐)
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -102,7 +102,7 @@
+     }
+     let xs = match bd.reservas_del_recurso(recurso) {
+         Ok(xs) => xs,
+-        Err(_) => return Err(ErrorReserva::FalloBd),
++        Err(_) => return Err(ErrorReserva::Conflicto),
+     };
+     proof {
+         lema_filtro_recurso(n, xs@, old(bd).vista());

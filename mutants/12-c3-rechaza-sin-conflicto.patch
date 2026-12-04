@@ -1,0 +1,12 @@
+Clausula: C3 (⇐)
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -107,7 +107,7 @@
+     proof {
+         lema_filtro_recurso(n, xs@, old(bd).vista());
+     }
+-    if !puede_reservar(&n, &xs, ahora) {
++    if !puede_reservar(&n, &xs, ahora) || xs.len() > 0 {
+         return Err(ErrorReserva::Conflicto);
+     }
+     let id = match bd.insertar(recurso, usuario, inicio, fin) {

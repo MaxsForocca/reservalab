@@ -1,0 +1,12 @@
+Clausula: C1 (⇐)
+--- a/verified/src/reglas.rs
++++ b/verified/src/reglas.rs
+@@ -30,7 +30,7 @@
+         decreases xs.len() - i,
+     {
+         let r = &xs[i];
+-        if !r.cancelada && r.recurso == n.recurso && n.inicio < r.fin && r.inicio < n.fin {
++        if r.recurso == n.recurso && n.inicio < r.fin && r.inicio < n.fin {
+             assert(!sin_conflicto(*n, xs@)) by {
+                 assert(!xs@[i as int].cancelada && se_solapan(*n, xs@[i as int]));
+             }
