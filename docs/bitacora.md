@@ -19,3 +19,4 @@
 | 2026-12-04 03:09 | 3 | verus | `spec.rs` con enums de error e `ids_unicos` | 1 verified, 0 errors | 21 |
 | 2026-12-04 03:26 | 4 | bug | Ronda 2 de revisores: un flujo podía devolver `Ok` sin COMMIT (nada persistido) o forzar un `Err` determinista (500 siempre) y seguir cumpliendo el contrato. Encontrado por revisión, sin código | Corregido: modelo `persistida`/`confirmada`, TG, T11 | — |
 | 2026-12-04 03:33 | 2-4 | aprobacion | Puerta B aprobada por el usuario (MaxsForocca) en el chat: TCB (T0–T11, TG), contratos C1–C17, decisiones D17–D20; hallazgos de revisores resueltos según docs/review.md | Aprobada | — |
+| 2026-12-04 03:34 | 5 | aprobacion | Plan de construcción K0–K13 en docs/tasks.md (sin puerta humana) | Generado | — |
