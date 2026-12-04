@@ -1,5 +1,9 @@
 # ReservaLab — demostración de Proof-Driven Development (PDD)
 
+[![verify](https://github.com/MaxsForocca/reservalab/actions/workflows/verify.yml/badge.svg)](https://github.com/MaxsForocca/reservalab/actions/workflows/verify.yml)
+
+La CI (GitHub Actions) ejecuta en cada push y PR la auditoría de confianza + Verus (`./scripts/verify.sh`) y `cargo test --workspace`; falla si la prueba formal o alguna prueba empírica falla.
+
 Sistema mínimo de reservas de laboratorios cuya regla central —dos reservas del mismo recurso nunca se
 solapan, y solo el dueño o un administrador cancela— está **demostrada formalmente con Verus**.
 El código lo escribe un agente (Claude Code); el equipo aprueba intención, especificación y frontera de confianza.
