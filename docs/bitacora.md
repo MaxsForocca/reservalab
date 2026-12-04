@@ -38,3 +38,4 @@
 | 2026-12-04 04:20 | 6 | mutacion | K12: 32 mutantes (C1–C3, C5–C10, C12–C17 con cada sentido de `<==>`, auxiliares, no confirmar, confirmar antes, `FalloBd` constante) con `./scripts/mutate.sh` | 32 rechazados / 32 (0 sobreviven, 0 inválidos) | 782 |
 | 2026-12-04 04:22 | 6 | entorno | spec-reviewer en modo final: sin desviación, APROBABLE; 3 brechas de código corregidas (T10 por HTTP, D7, usuario fuera de i64), 1 de texto de tcb.md (T0) enviada al usuario | 52 passed, 0 failed | 6 |
 | 2026-12-04 04:22 | 7 | verus | Verificación final antes del PR | 9 verified, 0 errors; 13 supuestos | 23 |
+| 2026-12-04 08:30 | 7 | aprobacion | Usuario (MaxsForocca) aprueba en el chat aclarar T0: la conservación de `ids_unicos` es una nota, no un supuesto (sin cambio de contrato) | tcb.md actualizado | — |
