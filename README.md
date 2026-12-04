@@ -43,7 +43,34 @@ Abrir `claude` en la raíz del repositorio y ejecutar en orden:
 
 Evidencia de cada etapa: carpeta `docs/` (la bitácora alimenta el informe técnico).
 
-## Datos de demostración
+## Datos de demostración (D7)
 
-Se generan con `cargo run -p reservalab-server --bin seed` (decisión D7, pendiente de aprobación).
-Las credenciales de demostración se documentarán aquí cuando exista el seed.
+```bash
+cargo run -p reservalab-server --bin seed     # borra y crea reservalab.db
+cargo run -p reservalab-server                # http://localhost:3000
+```
+
+| Usuario | Clave | Rol |
+| --- | --- | --- |
+| `admin` | `admin123` | Administrador |
+| `ana` | `ana123` | Estudiante |
+| `luis` | `luis123` | Estudiante |
+
+Solo para demostración local: el hash bcrypt se calcula al ejecutar el seed, nunca se guarda en el repo.
+
+Recursos: Laboratorio de Redes (1), Laboratorio de Física (2), Sala de Proyección (3). Reservas (mañana, UTC):
+ana en Redes 14:00–15:00, luis en Física 14:00–16:00, admin en Redes 16:00–17:00.
+**Rechazo por solapamiento:** reservar Redes mañana 14:30–15:30 UTC → 409.
+
+Variables: `RESERVALAB_BD` (ruta de la BD, por defecto `reservalab.db`) y `RESERVALAB_SECRETO` (firma de JWT;
+sin ella se usa un secreto de desarrollo y el servidor lo avisa).
+
+## API
+
+| Método y ruta | Cuerpo | Respuestas |
+| --- | --- | --- |
+| `POST /login` | `{nombre, clave}` | 200 `{token, usuario, rol}` · 401 |
+| `GET /recursos` | — | 200 · 401 |
+| `GET /reservas` | — | 200 · 401 |
+| `POST /reservas` | `{recurso, inicio, fin}` (minutos UTC desde epoch) | 201 `{id}` · 400 · 401 · 404 · 409 · 500 |
+| `DELETE /reservas/{id}` | — | 204 · 400 · 401 · 403 · 404 · 409 · 500 |
