@@ -29,3 +29,5 @@
 | 2026-12-04 03:52 | 6 | verus | Prueba de no vacuidad: mutante "estudiante siempre autorizado" en `esta_autorizado` | Rechazado (postcondición) | 22 |
 | 2026-12-04 03:52 | 6 | verus | K5: función de humo `maximo` retirada; verificación completa sin atajos | 9 verified, 0 errors | 23 |
 | 2026-12-04 03:52 | 6 | entorno | K6: `cargo test --workspace` con 22 pruebas unitarias derivadas de intent.md (D1–D3, D5, D6, D9, D10, D12, D13, D15, D18) | 22 passed, 0 failed | <1 |
+| 2026-12-04 04:01 | 6 | verus | K2: cuerpos rusqlite en `tcb.rs` + `abrir`, `recurso_existe`, `reloj_ahora` (contratos T0, T6, T9 de tcb.md) | 9 verified, 0 errors; 13 supuestos en tcb.rs | 31 |
+| 2026-12-04 04:01 | 6 | entorno | K7: 14 pruebas de integración del TCB con BD temporal (T0–T3, T6–T11), incluida concurrencia ×5 y commit bloqueado | 14 passed, 0 failed | 2 |

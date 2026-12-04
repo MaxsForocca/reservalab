@@ -59,3 +59,8 @@ D9 se demuestra **respecto del parámetro `ahora`**. Que `ahora` sea la hora rea
 - `scripts/verify.sh` cuenta también `uninterp` como supuesto de confianza (solo permitido en `tcb.rs`).
 - Riesgo cerrado (K0, etapa 6): `external_body` sobre `struct Bd` y `uninterp spec fn` funcionan en Verus `0.2026.11.29`.
   Esta versión exige `final(bd)` para el estado final de un `&mut` en `ensures` (`v1` de spec.md = `final(bd).vista()`).
+- Implementación (K2): 13 supuestos en `tcb.rs` = `struct Bd` + 4 `uninterp` (modelo) + 8 operaciones (`abrir`, `reloj_ahora`,
+  `recurso_existe`, `reservas_del_recurso`, `insertar`, `obtener_reserva`, `marcar_cancelada`, `confirmar`).
+  El `Drop` (ROLLBACK, T3) y `crear_esquema` están fuera de `verus!`: código no verificado cubierto por las pruebas de T3.
+- `insertar` con un valor > `i64::MAX` devuelve `Err` (SQLite no lo puede guardar). Sería un `Err` determinista, así que T11
+  depende de que el handler rechace esos valores antes (T5, D20). Lo comprueban las pruebas de endpoints.
