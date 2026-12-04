@@ -30,7 +30,7 @@ pub fn puede_reservar(n: &Reserva, xs: &Vec<Reserva>, ahora: u64) -> (ok: bool)
         decreases xs.len() - i,
     {
         let r = &xs[i];
-        if !r.cancelada && r.recurso == n.recurso && n.inicio < r.fin && r.inicio < n.fin {
+        if !r.cancelada && r.recurso == n.recurso && n.inicio <= r.fin && r.inicio < n.fin {
             assert(!sin_conflicto(*n, xs@)) by {
                 assert(!xs@[i as int].cancelada && se_solapan(*n, xs@[i as int]));
             }
