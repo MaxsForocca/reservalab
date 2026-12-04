@@ -1,0 +1,12 @@
+Clausula: C17 (⇒)
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -192,7 +192,7 @@
+         if !esta_autorizado(rol, usuario, &r) {
+             return Err(ErrorCancelar::NoAutorizado);
+         } else {
+-            return Err(ErrorCancelar::YaCancelada);
++            return Err(ErrorCancelar::FalloBd);
+         }
+     }
+     match bd.marcar_cancelada(id) {

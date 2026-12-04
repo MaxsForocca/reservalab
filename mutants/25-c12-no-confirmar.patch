@@ -1,0 +1,14 @@
+Clausula: C12
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -199,10 +199,6 @@
+         Ok(()) => {},
+         Err(_) => return Err(ErrorCancelar::FalloBd),
+     }
+-    match bd.confirmar() {
+-        Ok(()) => {},
+-        Err(_) => return Err(ErrorCancelar::FalloBd),
+-    }
+     Ok(())
+ }
+ 

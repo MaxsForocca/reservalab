@@ -1,0 +1,12 @@
+Clausula: C1 (⇒)
+--- a/verified/src/reglas.rs
++++ b/verified/src/reglas.rs
+@@ -22,7 +22,7 @@
+         return false;
+     }
+     let mut i: usize = 0;
+-    while i < xs.len()
++    while i + 1 < xs.len()
+         invariant
+             0 <= i <= xs.len(),
+             reserva_valida(*n, ahora),

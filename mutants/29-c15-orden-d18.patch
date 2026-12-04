@@ -1,0 +1,17 @@
+Clausula: C15
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -189,10 +189,10 @@
+     }
+     if !puede_cancelar(rol, usuario, &r) {
+         // D18: la autorización se comprueba antes que el estado.
+-        if !esta_autorizado(rol, usuario, &r) {
+-            return Err(ErrorCancelar::NoAutorizado);
+-        } else {
++        if r.cancelada {
+             return Err(ErrorCancelar::YaCancelada);
++        } else {
++            return Err(ErrorCancelar::NoAutorizado);
+         }
+     }
+     match bd.marcar_cancelada(id) {

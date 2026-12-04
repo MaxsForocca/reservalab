@@ -1,0 +1,12 @@
+Clausula: C1 aux. `horario_valido`
+--- a/verified/src/reglas.rs
++++ b/verified/src/reglas.rs
+@@ -10,7 +10,7 @@
+     ensures
+         ok <==> reserva_valida(*n, ahora),
+ {
+-    ahora <= n.inicio && n.inicio < n.fin && n.fin - n.inicio <= 240
++    ahora <= n.inicio && n.inicio < n.fin && n.fin - n.inicio <= 241
+ }
+ 
+ /// C1: se acepta si y solo si es válida y no choca con ninguna reserva no cancelada de `xs`.

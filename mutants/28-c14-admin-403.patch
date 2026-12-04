@@ -1,0 +1,12 @@
+Clausula: C14
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -189,7 +189,7 @@
+     }
+     if !puede_cancelar(rol, usuario, &r) {
+         // D18: la autorización se comprueba antes que el estado.
+-        if !esta_autorizado(rol, usuario, &r) {
++        if !esta_autorizado(rol, usuario, &r) || r.usuario != usuario {
+             return Err(ErrorCancelar::NoAutorizado);
+         } else {
+             return Err(ErrorCancelar::YaCancelada);

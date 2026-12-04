@@ -5,8 +5,12 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+rusqlite = { version = "0.43", features = ["bundled"] }
 # Debe corresponder a la versión de Verus fijada en CLAUDE.md (0.2026.11.29.f823b28).
 vstd = "=0.0.0-2026-11-29-0413"
+
+[dev-dependencies]
+tempfile = "3.27.0"
 
 [package.metadata.verus]
 verify = true

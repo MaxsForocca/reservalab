@@ -1,7 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["verified"]
-# /pdd-prove agrega "server" cuando lo cree.
+members = ["verified", "server"]
 
 [workspace.package]
 edition = "2021"

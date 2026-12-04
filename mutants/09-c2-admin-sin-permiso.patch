@@ -1,0 +1,12 @@
+Clausula: C2 (⇐)
+--- a/verified/src/reglas.rs
++++ b/verified/src/reglas.rs
+@@ -57,7 +57,7 @@
+     ensures
+         ok <==> cancelable(*rol, usuario, *r),
+ {
+-    esta_autorizado(rol, usuario, r) && !r.cancelada
++    r.usuario == usuario && !r.cancelada
+ }
+ 
+ } // verus!

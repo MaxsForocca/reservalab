@@ -1,0 +1,12 @@
+Clausula: C9 (⇐)
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -112,7 +112,7 @@
+     }
+     let id = match bd.insertar(recurso, usuario, inicio, fin) {
+         Ok(id) => id,
+-        Err(_) => return Err(ErrorReserva::FalloBd),
++        Err(_) => return Err(ErrorReserva::Invalida),
+     };
+     match bd.confirmar() {
+         Ok(()) => {},

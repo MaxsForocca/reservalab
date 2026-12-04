@@ -1,0 +1,12 @@
+Clausula: C9 (⇒)
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -108,7 +108,7 @@
+         lema_filtro_recurso(n, xs@, old(bd).vista());
+     }
+     if !puede_reservar(&n, &xs, ahora) {
+-        return Err(ErrorReserva::Conflicto);
++        return Err(ErrorReserva::FalloBd);
+     }
+     let id = match bd.insertar(recurso, usuario, inicio, fin) {
+         Ok(id) => id,

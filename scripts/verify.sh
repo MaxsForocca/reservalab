@@ -17,7 +17,7 @@ if grep -rnE '\badmit\s*\(|\bassume\s*\(|exec_allows_no_decreases_clause|verifie
 fi
 
 # 2. Confianza explícita solo en tcb.rs
-patron='verifier::external_body|verifier::external\b|assume_specification|external_fn_specification'
+patron='verifier::external_body|verifier::external\b|assume_specification|external_fn_specification|\buninterp\b'
 fuera=$(grep -rnE "$patron" "$SRC" --exclude=tcb.rs || true)
 if [ -n "$fuera" ]; then
   echo "$fuera"

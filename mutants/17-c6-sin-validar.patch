@@ -1,0 +1,13 @@
+Clausula: C6 (⇐), C7
+--- a/verified/src/flujos.rs
++++ b/verified/src/flujos.rs
+@@ -97,9 +97,6 @@
+ {
+     let n = Reserva { id: 0, recurso, usuario, inicio, fin, cancelada: false };
+     // C6: se valida antes de cualquier operación de `Bd`.
+-    if !horario_valido(&n, ahora) {
+-        return Err(ErrorReserva::Invalida);
+-    }
+     let xs = match bd.reservas_del_recurso(recurso) {
+         Ok(xs) => xs,
+         Err(_) => return Err(ErrorReserva::FalloBd),
